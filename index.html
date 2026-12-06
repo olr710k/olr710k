@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>music</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      background: #14111f url("b.gif") center / cover no-repeat;
+      padding: 24px 20px 68px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #toggleBtn {
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: rgba(255, 92, 138, 0.35);
+      color: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.75);
+      box-shadow: 0 0 14px rgba(255, 92, 138, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    #toggleBtn:hover {
+      background: rgba(255, 92, 138, 0.55);
+      box-shadow: 0 0 22px rgba(255, 92, 138, 0.6);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <button id="toggleBtn" type="button">تشغيل القرآن</button>
+  <audio id="bgMusic" src="q.mp3" loop></audio>
+
+  <script>
+    const btn = document.getElementById("toggleBtn");
+    const music = document.getElementById("bgMusic");
+    let isPlaying = false;
+
+    btn.addEventListener("click", async () => {
+      try {
+        if (!isPlaying) {
+          await music.play();
+          btn.textContent = "إيقاف مؤقت";
+          isPlaying = true;
+        } else {
+          music.pause();
+          btn.textContent = "تشغيل القرآن";
+          isPlaying = false;
+        }
+      } catch (err) {
+        btn.textContent = "تعذر تشغيل الصوت";
+      }
+    });
+  </script>
+</body>
+</html>
+
